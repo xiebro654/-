@@ -1,0 +1,1303 @@
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>运动康复专业评估系统 - SRAS</title>
+    <style>
+        :root {
+            --bg: #f0f4f8;
+            --sidebar-bg: #1a2332;
+            --sidebar-text: #b0bec5;
+            --sidebar-active: #ffffff;
+            --sidebar-hover: #263238;
+            --card-bg: #ffffff;
+            --primary: #0d7377;
+            --primary-light: #14919b;
+            --accent: #ff6f3c;
+            --accent-light: #ff9a6c;
+            --danger: #e74c3c;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --text: #2c3e50;
+            --text-light: #5a6c7d;
+            --border: #dde4eb;
+            --shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.10);
+            --radius: 10px;
+            --radius-sm: 6px;
+            --transition: 0.2s ease;
+            --font: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            display: flex;
+            min-height: 100vh;
+            line-height: 1.5;
+        }
+
+        /* ========== SIDEBAR ========== */
+        .sidebar {
+            width: 260px;
+            min-width: 260px;
+            background: var(--sidebar-bg);
+            color: var(--sidebar-text);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            z-index: 100;
+            box-shadow: 2px 0 20px rgba(0, 0, 0, 0.15);
+            overflow-y: auto;
+        }
+        .sidebar-header {
+            padding: 24px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            text-align: center;
+        }
+        .sidebar-header .logo-icon {
+            font-size: 36px;
+            margin-bottom: 4px;
+        }
+        .sidebar-header h2 {
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .sidebar-header .subtitle {
+            font-size: 0.7rem;
+            color: #78909c;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .sidebar-nav {
+            flex: 1;
+            padding: 12px 0;
+        }
+        .sidebar-nav .nav-section {
+            padding: 16px 20px 6px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #546e7a;
+            font-weight: 600;
+        }
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            color: var(--sidebar-text);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            border-left: 3px solid transparent;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .sidebar-nav a:hover {
+            background: var(--sidebar-hover);
+            color: #e0e0e0;
+            border-left-color: var(--primary-light);
+        }
+        .sidebar-nav a.active {
+            background: rgba(13, 115, 119, 0.3);
+            color: #ffffff;
+            border-left-color: var(--primary-light);
+            font-weight: 600;
+        }
+        .sidebar-nav a .nav-icon {
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+        .sidebar-footer {
+            padding: 16px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.75rem;
+            color: #546e7a;
+            text-align: center;
+        }
+
+        /* ========== MAIN CONTENT ========== */
+        .main-content {
+            margin-left: 260px;
+            flex: 1;
+            padding: 28px 32px;
+            min-height: 100vh;
+        }
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+            animation: fadeIn 0.35s ease;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========== HEADER ========== */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .page-header h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .page-header .header-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* ========== BUTTONS ========== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 18px;
+            border-radius: var(--radius-sm);
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: var(--transition);
+            white-space: nowrap;
+            font-family: var(--font);
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: var(--primary-light);
+            box-shadow: 0 4px 14px rgba(13, 115, 119, 0.3);
+        }
+        .btn-accent {
+            background: var(--accent);
+            color: #fff;
+        }
+        .btn-accent:hover {
+            background: var(--accent-light);
+            box-shadow: 0 4px 14px rgba(255, 111, 60, 0.3);
+        }
+        .btn-outline {
+            background: #fff;
+            border: 2px solid var(--border);
+            color: var(--text);
+        }
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+        }
+        .btn-danger {
+            background: var(--danger);
+            color: #fff;
+        }
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+        .btn-success {
+            background: var(--success);
+            color: #fff;
+        }
+        .btn-success:hover {
+            background: #219a52;
+        }
+
+        /* ========== CARDS ========== */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 20px 24px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+        }
+        .card-header {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text);
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+        .stat-card {
+            text-align: center;
+            padding: 20px;
+            border-radius: var(--radius);
+            background: #fff;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+        .stat-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+        .stat-card .stat-number {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        .stat-card .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+        .stat-card.accent .stat-number {
+            color: var(--accent);
+        }
+        .stat-card.success .stat-number {
+            color: var(--success);
+        }
+        .stat-card.warning .stat-number {
+            color: var(--warning);
+        }
+
+        /* ========== TABLE ========== */
+        .table-container {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        table th {
+            background: #f8fafb;
+            padding: 12px 14px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-light);
+            border-bottom: 2px solid var(--border);
+            white-space: nowrap;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+        }
+        table tbody tr {
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        table tbody tr:hover {
+            background: #f5f9fa;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .badge-active {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        .badge-recovery {
+            background: #fff3e0;
+            color: #e65100;
+        }
+        .badge-acute {
+            background: #fce4ec;
+            color: #c62828;
+        }
+        .badge-return {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        /* ========== FORMS ========== */
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+            color: var(--text);
+        }
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            font-family: var(--font);
+            transition: var(--transition);
+            background: #fafbfc;
+            color: var(--text);
+        }
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(13, 115, 119, 0.08);
+            background: #fff;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+        .form-row.three {
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+        .form-group {
+            margin-bottom: 14px;
+        }
+        .form-section-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--primary);
+            margin: 20px 0 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e8f0f2;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ========== TABS ========== */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0;
+        }
+        .tab-btn {
+            padding: 10px 18px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            border-bottom: 3px solid transparent;
+            transition: var(--transition);
+            margin-bottom: -2px;
+            font-family: var(--font);
+            white-space: nowrap;
+        }
+        .tab-btn:hover {
+            color: var(--primary);
+        }
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        /* ========== MODAL ========== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.2s ease;
+        }
+        .modal {
+            background: #fff;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            width: 90%;
+            max-width: 550px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 28px;
+        }
+        .modal h3 {
+            margin-bottom: 16px;
+            font-size: 1.2rem;
+        }
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        /* ========== EMPTY STATE ========== */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-light);
+        }
+        .empty-state .empty-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+        .empty-state h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 200px;
+                min-width: 200px;
+            }
+            .main-content {
+                margin-left: 200px;
+                padding: 16px;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .form-row.three {
+                grid-template-columns: 1fr;
+            }
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            .page-header h1 {
+                font-size: 1.3rem;
+            }
+        }
+        @media (max-width: 600px) {
+            .sidebar {
+                width: 60px;
+                min-width: 60px;
+            }
+            .sidebar-header h2,
+            .sidebar-header .subtitle,
+            .sidebar-nav a span,
+            .sidebar-nav .nav-section,
+            .sidebar-footer {
+                display: none;
+            }
+            .sidebar-nav a {
+                justify-content: center;
+                padding: 14px;
+            }
+            .sidebar-nav a .nav-icon {
+                font-size: 1.4rem;
+            }
+            .main-content {
+                margin-left: 60px;
+                padding: 12px;
+            }
+        }
+
+        /* ========== SCROLLBAR ========== */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c0c8d0;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a0a8b0;
+        }
+
+        /* utility */
+        .text-muted {
+            color: var(--text-light);
+            font-size: 0.8rem;
+        }
+        .mt-8 {
+            margin-top: 8px;
+        }
+        .mt-16 {
+            margin-top: 16px;
+        }
+        .mb-16 {
+            margin-bottom: 16px;
+        }
+        .gap-8 {
+            gap: 8px;
+        }
+        .flex-wrap {
+            display: flex;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-icon">🏥</div>
+            <h2>SRAS</h2>
+            <div class="subtitle">运动康复评估系统</div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-section">主菜单</div>
+            <a data-page="dashboard" class="active" onclick="navigateTo('dashboard')">
+                <span class="nav-icon">📊</span> <span>系统仪表板</span>
+            </a>
+            <a data-page="cases" onclick="navigateTo('cases')">
+                <span class="nav-icon">📋</span> <span>病例列表</span>
+            </a>
+            <div class="nav-section">评估模块</div>
+            <a data-page="assessment" onclick="navigateTo('assessment')">
+                <span class="nav-icon">📝</span> <span>新建评估</span>
+            </a>
+            <a data-page="reports" onclick="navigateTo('reports')">
+                <span class="nav-icon">📄</span> <span>评估报告</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            SRAS v2.0 · 专业版<br>数据存储于本地浏览器
+        </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="main-content" id="mainContent">
+
+        <!-- ===== DASHBOARD PAGE ===== -->
+        <div class="page active" id="page-dashboard">
+            <div class="page-header">
+                <h1>📊 系统仪表板</h1>
+                <div class="header-actions">
+                    <button class="btn btn-accent" onclick="navigateTo('assessment')">+ 新建评估</button>
+                </div>
+            </div>
+            <div class="card-grid" id="dashboardStats">
+                <!-- dynamically filled -->
+            </div>
+            <div class="card">
+                <div class="card-header">📋 最近病例</div>
+                <div class="table-container" id="dashboardRecentTable">
+                    <!-- dynamically filled -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== CASES PAGE ===== -->
+        <div class="page" id="page-cases">
+            <div class="page-header">
+                <h1>📋 病例列表</h1>
+                <div class="header-actions">
+                    <input type="text" id="caseSearchInput" placeholder="🔍 搜索姓名/诊断..." style="width:220px;" oninput="renderCaseList()">
+                    <button class="btn btn-accent" onclick="navigateTo('assessment')">+ 新建病例</button>
+                    <button class="btn btn-outline btn-sm" onclick="exportAllData()">📥 导出数据</button>
+                    <button class="btn btn-outline btn-sm" onclick="importDataPrompt()">📤 导入数据</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="table-container" id="caseTableContainer">
+                    <!-- dynamically filled -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== ASSESSMENT PAGE ===== -->
+        <div class="page" id="page-assessment">
+            <div class="page-header">
+                <h1 id="assessmentTitle">📝 新建评估病例</h1>
+                <div class="header-actions">
+                    <button class="btn btn-primary" onclick="saveAssessment()">💾 保存评估</button>
+                    <button class="btn btn-outline" onclick="resetAssessmentForm()">🔄 重置表单</button>
+                </div>
+            </div>
+            <!-- HIDDEN: case ID for editing -->
+            <input type="hidden" id="editingCaseId" value="">
+
+            <!-- Tabs for 5 modules -->
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('tab-module1', this)">一、主观评估</button>
+                <button class="tab-btn" onclick="switchTab('tab-module2', this)">二、客观体征检查</button>
+                <button class="tab-btn" onclick="switchTab('tab-module3', this)">三、功能动作评估</button>
+                <button class="tab-btn" onclick="switchTab('tab-module4', this)">四、体能/运动表现</button>
+                <button class="tab-btn" onclick="switchTab('tab-module5', this)">五、结果整合与方案</button>
+            </div>
+
+            <!-- MODULE 1: 主观评估 -->
+            <div class="tab-content active" id="tab-module1">
+                <div class="card">
+                    <div class="card-header">📌 基本信息与损伤史</div>
+                    <div class="form-row three">
+                        <div class="form-group"><label>姓名</label><input type="text" id="m1_name" placeholder="患者姓名"></div>
+                        <div class="form-group"><label>性别</label><select id="m1_gender"><option value="">请选择</option><option>男</option><option>女</option><option>其他</option></select></div>
+                        <div class="form-group"><label>年龄</label><input type="number" id="m1_age" placeholder="岁"></div>
+                    </div>
+                    <div class="form-row three">
+                        <div class="form-group"><label>运动项目</label><input type="text" id="m1_sport" placeholder="如：足球、篮球、跑步"></div>
+                        <div class="form-group"><label>训练年限</label><input type="text" id="m1_years" placeholder="如：5年"></div>
+                        <div class="form-group"><label>竞技水平</label><select id="m1_level"><option value="">请选择</option><option>业余</option><option>半职业</option><option>职业</option><option>精英</option></select></div>
+                    </div>
+                    <div class="form-group"><label>主诉（精确到受伤动作、受伤即刻感受）</label><textarea id="m1_chiefComplaint" placeholder="描述受伤动作、受伤即刻感受（响声、撕裂感、脱位感等）"></textarea></div>
+                    <div class="form-row">
+                        <div class="form-group"><label>现病史 - 疼痛位置</label><input type="text" id="m1_painLocation" placeholder="精确描述疼痛位置（体图表标记）"></div>
+                        <div class="form-group"><label>疼痛性质</label><select id="m1_painType"><option value="">请选择</option><option>锐痛</option><option>钝痛</option><option>放射痛</option><option>灼烧感</option><option>酸胀</option></select></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>VAS疼痛评分 (0-10)</label><input type="number" id="m1_vas" min="0" max="10" step="0.1" placeholder="0=无痛, 10=最剧烈疼痛"></div>
+                        <div class="form-group"><label>24小时疼痛规律</label><input type="text" id="m1_painPattern" placeholder="如：晨僵、夜间痛、活动后加重"></div>
+                    </div>
+                    <div class="form-group"><label>加重因素</label><input type="text" id="m1_aggravating" placeholder="哪些动作/姿势加重疼痛"></div>
+                    <div class="form-group"><label>缓解因素</label><input type="text" id="m1_relieving" placeholder="哪些方式可缓解疼痛"></div>
+                    <div class="form-group"><label>既往史（同部位损伤、手术史、全身性疾病）</label><textarea id="m1_pastHistory" placeholder="既往同部位损伤史、手术史、类风湿、糖尿病、骨质疏松等"></textarea></div>
+                    <div class="form-group"><label>训练史（近期训练量变化、场地/装备变化）</label><textarea id="m1_trainingHistory" placeholder="近期训练量剧变、场地或装备变化情况"></textarea></div>
+                </div>
+                <div class="card">
+                    <div class="card-header">📋 标准化问卷</div>
+                    <div class="form-row">
+                        <div class="form-group"><label>PSFS（患者特异性功能量表）评分</label><input type="text" id="m1_psfs" placeholder="0-10分"></div>
+                        <div class="form-group"><label>适用部位问卷</label><select id="m1_questionnaire"><option value="">请选择</option><option>QuickDASH（上肢）</option><option>WOSI（肩关节不稳定）</option><option>ODI（腰椎功能障碍）</option><option>NDI（颈部障碍）</option><option>Lysholm（膝关节）</option><option>IKDC主观膝评分</option><option>FAAM（足踝能力）</option></select></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>TSK-11（恐动症量表）评分</label><input type="number" id="m1_tsk" min="11" max="44" placeholder="11-44分"></div>
+                        <div class="form-group"><label>PCS（疼痛灾难化量表）评分</label><input type="number" id="m1_pcs" min="0" max="52" placeholder="0-52分"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODULE 2: 客观体征检查 -->
+            <div class="tab-content" id="tab-module2">
+                <div class="card">
+                    <div class="card-header">👁️ 视诊与姿态分析</div>
+                    <div class="form-group"><label>静态姿态 - 前面观</label><textarea id="m2_staticFront" placeholder="头颈偏斜、锁骨对称、骨盆倾斜、髌骨位置、足弓形态"></textarea></div>
+                    <div class="form-group"><label>静态姿态 - 侧面观</label><textarea id="m2_staticSide" placeholder="耳肩髋膝踝垂线、脊柱生理曲度、膝超伸/屈曲"></textarea></div>
+                    <div class="form-group"><label>静态姿态 - 后面观</label><textarea id="m2_staticBack" placeholder="肩胛骨位置、翼状肩、脊柱侧弯、跟腱角度"></textarea></div>
+                    <div class="form-group"><label>动态观察（自然步行、日常动作质量）</label><textarea id="m2_dynamicObs" placeholder="自然步行疼痛代偿模式、脱衣/坐下等动作质量"></textarea></div>
+                    <div class="form-group"><label>肿胀/瘀斑（精确皮尺周径测量，与对侧对比）</label><input type="text" id="m2_swelling" placeholder="记录具体部位和差值（cm）"></div>
+                </div>
+                <div class="card">
+                    <div class="card-header">🖐️ 触诊</div>
+                    <div class="form-row">
+                        <div class="form-group"><label>温度</label><select id="m2_temp"><option value="">请选择</option><option>正常</option><option>发热</option><option>冰冷</option></select></div>
+                        <div class="form-group"><label>肿胀类型</label><select id="m2_swellType"><option value="">请选择</option><option>无</option><option>凹陷性</option><option>非凹陷性</option></select></div>
+                    </div>
+                    <div class="form-group"><label>压痛点（精确解剖位置）</label><textarea id="m2_tenderPoints" placeholder="肌腱、肌腹、韧带附着点、神经走向的压痛点"></textarea></div>
+                    <div class="form-group"><label>特殊结构触诊</label><textarea id="m2_specialPalpation" placeholder="肌腱增厚、关节积液波动感（浮髌试验）、筋膜结节/扳机点"></textarea></div>
+                </div>
+                <div class="card">
+                    <div class="card-header">📐 关节活动度测量（主动/被动/抗阻）</div>
+                    <div class="form-group"><label>主要关节ROM（用量角器/倾角仪精确记录）</label><textarea id="m2_rom" placeholder="如：肩前屈0-180°、外旋0-90°，注明体位和终末感觉（骨性阻滞/软组织挤压/肌肉痉挛/关节囊弹性/空虚感）"></textarea></div>
+                    <div class="form-group"><label>神经张力测试</label><textarea id="m2_neuralTension" placeholder="上肢ULTT1-4、下肢SLR/PKB/塌陷试验，记录诱发症状和角度"></textarea></div>
+                </div>
+                <div class="card">
+                    <div class="card-header">💪 肌力评估</div>
+                    <div class="form-group"><label>徒手肌力测试（MMT 0-5级）+ 手持测力计数值</label><textarea id="m2_mmt" placeholder="如：肩袖（冈上肌、冈下肌、肩胛下肌）、髋周（臀中肌Trendelenburg征）、核心肌群"></textarea></div>
+                    <div class="form-group"><label>肌肉长度测试</label><textarea id="m2_muscleLength" placeholder="Thomas试验（髋屈肌/股直肌）、Ely试验、腓肠肌/比目鱼肌延展性"></textarea></div>
+                </div>
+                <div class="card">
+                    <div class="card-header">🔬 特殊骨科试验</div>
+                    <div class="form-group"><label>选择并记录阳性/阴性结果</label><textarea id="m2_specialTests" placeholder="肩：Speed's, Neer, Hawkins-Kennedy, Jobe, 恐惧与复位试验, O'Brien&#10;膝：Lachman, 前抽屉, 轴移试验, McMurray, 外翻/内翻应力&#10;踝：前抽屉, 距骨倾斜, 挤压试验, Thompson&#10;脊柱：Spurling, SLR及加强试验, FABER, Gaenslen"></textarea></div>
+                </div>
+            </div>
+
+            <!-- MODULE 3: 功能动作评估 -->
+            <div class="tab-content" id="tab-module3">
+                <div class="card">
+                    <div class="card-header">🏃 基础动作筛查</div>
+                    <div class="form-row">
+                        <div class="form-group"><label>FMS总分（/21）</label><input type="number" id="m3_fms" min="0" max="21" placeholder="0-21分"></div>
+                        <div class="form-group"><label>不对称性/疼痛项</label><input type="text" id="m3_fmsAsymmetry" placeholder="记录不对称和疼痛的具体项目"></div>
+                    </div>
+                    <div class="form-group"><label>SFMA分级结果</label><textarea id="m3_sfma" placeholder="对FMS疼痛或异常区域进一步分级：功能正常/功能受限/疼痛"></textarea></div>
+                </div>
+                <div class="card">
+                    <div class="card-header">🎯 专项运动控制测试</div>
+                    <div class="form-group"><label>上肢链</label><textarea id="m3_upperChain" placeholder="闭链俯卧撑plus（前锯肌）、Y平衡上肢测试（肩稳定性）"></textarea></div>
+                    <div class="form-group"><label>下肢链</label><textarea id="m3_lowerChain" placeholder="单腿下蹲分析（膝外翻、骨盆倾斜、躯干侧倾角度）、跳落测试（着陆力学、膝内扣角度）"></textarea></div>
+                    <div class="form-group"><label>躯干核心</label><textarea id="m3_core" placeholder="死虫式分级、鸟狗式、McGill躯干肌肉耐力测试（侧桥、屈肌、背伸肌）"></textarea></div>
+                </div>
+                <div class="card">
+                    <div class="card-header">⚖️ 平衡与本体感觉</div>
+                    <div class="form-group"><label>静态平衡（单腿站立睁眼/闭眼）</label><input type="text" id="m3_staticBalance" placeholder="记录时间（秒）"></div>
+                    <div class="form-group"><label>Y平衡下肢测试（正常化距离）</label><input type="text" id="m3_yBalance" placeholder="记录各方向正常化距离及不对称性"></div>
+                    <div class="form-group"><label>动态平衡（不稳平面测试）</label><input type="text" id="m3_dynamicBalance" placeholder="平衡盘/Airex站立计时"></div>
+                </div>
+            </div>
+
+            <!-- MODULE 4: 体能/运动表现 -->
+            <div class="tab-content" id="tab-module4">
+                <div class="card">
+                    <div class="card-header">🏋️ 力量与爆发力</div>
+                    <div class="form-group"><label>等长力量测试</label><textarea id="m4_isometric" placeholder="中后足外展肌力、肩内外旋比率（外旋/内旋＜0.75提示风险）"></textarea></div>
+                    <div class="form-group"><label>等速测试（如可用）</label><textarea id="m4_isokinetic" placeholder="60°/s、180°/s膝伸屈峰力矩，腘绳/股四头肌比率＞0.6，双侧差异＜10%"></textarea></div>
+                    <div class="form-row">
+                        <div class="form-group"><label>反向纵跳CMJ高度(cm)</label><input type="number" id="m4_cmj" step="0.1" placeholder="cm"></div>
+                        <div class="form-group"><label>蹲跳SJ高度(cm)</label><input type="number" id="m4_sj" step="0.1" placeholder="cm"></div>
+                    </div>
+                    <div class="form-group"><label>改良RSI（反应力量指数）</label><input type="number" id="m4_rsi" step="0.01" placeholder="RSI值"></div>
+                    <div class="form-group"><label>肢体对称指数LSI（伤侧/健侧×100%）</label><input type="number" id="m4_lsi" min="0" max="100" step="0.1" placeholder="目标≥90%"></div>
+                </div>
+                <div class="card">
+                    <div class="card-header">⚡ 速度与敏捷</div>
+                    <div class="form-row">
+                        <div class="form-group"><label>5-10-5折返跑(秒)</label><input type="number" id="m4_shuttle" step="0.01" placeholder="秒"></div>
+                        <div class="form-group"><label>T形测试(秒)</label><input type="number" id="m4_tTest" step="0.01" placeholder="秒"></div>
+                    </div>
+                    <div class="form-group"><label>505变向测试(秒) + 质量观察</label><input type="text" id="m4_505test" placeholder="时间和主观质量（切步有无膝外翻、躯干侧倾）"></div>
+                </div>
+                <div class="card">
+                    <div class="card-header">🫀 专项耐力与负荷监测</div>
+                    <div class="form-group"><label>提踵耐力测试（跟腱修复后）</label><input type="text" id="m4_calfEndurance" placeholder="单腿提踵次数至力竭，与健侧对比"></div>
+                    <div class="form-group"><label>心肺储备（亚极量测试）</label><input type="text" id="m4_cardio" placeholder="自行车/跑台测试结果（如适用）"></div>
+                </div>
+            </div>
+
+            <!-- MODULE 5: 结果整合与方案 -->
+            <div class="tab-content" id="tab-module5">
+                <div class="card">
+                    <div class="card-header">🏷️ 物理诊断与功能诊断</div>
+                    <div class="form-group"><label>物理诊断</label><input type="text" id="m5_physicalDx" placeholder="如：右膝ACL重建术后（术后12周），合并髌腱炎"></div>
+                    <div class="form-group"><label>功能诊断</label><textarea id="m5_functionalDx" placeholder="如：单腿跳跃着陆时动态膝外翻，下肢离心控制不足，腘绳肌募集延迟"></textarea></div>
+                    <div class="form-group"><label>受限功能项</label><textarea id="m5_limitations" placeholder="列出不能完成的功能：如不能完成全力变向跑、下楼梯伴疼痛"></textarea></div>
+                </div>
+                <div class="card">
+                    <div class="card-header">📋 障碍列表与目标设定</div>
+                    <div class="form-group"><label>可改变因素列表</label><textarea id="m5_modifiableFactors" placeholder="如：肿胀持续>2cm、膝屈角度＜130°、臀中肌MMT 3+级、恐动评分＞37"></textarea></div>
+                    <div class="form-group"><label>康复目标（SMART原则）</label><textarea id="m5_goals" placeholder="如：4周内恢复完全膝屈ROM、6周内单腿跳LSI≥85%、8周重返运动专项训练"></textarea></div>
+                    <div class="form-group"><label>风险分层/红旗警示</label><textarea id="m5_redFlags" placeholder="需转诊的医学红旗：无法解释的夜间痛、进行性神经症状、马尾症状等"></textarea></div>
+                </div>
+                <div class="card">
+                    <div class="card-header">🗺️ 进阶/退阶策略路线图</div>
+                    <div class="form-group"><label>康复阶段</label><select id="m5_stage"><option value="">请选择</option><option>急性期</option><option>重建期</option><option>强化期</option><option>重返赛场</option></select></div>
+                    <div class="form-group"><label>阶段准入准则</label><textarea id="m5_criteria" placeholder="如：进入敏捷训练前必须无积液、全ROM、MMT 5级且单腿下蹲无痛无外翻"></textarea></div>
+                    <div class="form-group"><label>建议治疗频率与复评时间</label><input type="text" id="m5_treatmentFreq" placeholder="如：每周3次，每2-4周复评"></div>
+                    <div class="form-group"><label>家庭计划要点</label><textarea id="m5_homeProgram" placeholder="家庭训练计划要点"></textarea></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== REPORTS PAGE ===== -->
+        <div class="page" id="page-reports">
+            <div class="page-header">
+                <h1>📄 评估报告</h1>
+                <div class="header-actions">
+                    <select id="reportCaseSelect" onchange="renderReport()" style="width:280px;">
+                        <option value="">-- 选择病例查看报告 --</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="printReport()">🖨️ 打印报告</button>
+                </div>
+            </div>
+            <div class="card" id="reportContent">
+                <div class="empty-state">
+                    <div class="empty-icon">📄</div>
+                    <h3>请选择一个病例以查看报告</h3>
+                    <p class="text-muted">报告将展示五大评估模块的完整数据汇总</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ==================== MODAL: Import Data ==================== -->
+    <div class="modal-overlay" id="importModal" style="display:none;">
+        <div class="modal">
+            <h3>📤 导入病例数据</h3>
+            <p class="text-muted mb-16">粘贴之前导出的JSON数据，将合并到现有病例中（重复ID将覆盖）。</p>
+            <textarea id="importDataText" style="min-height:180px;font-family:monospace;font-size:0.8rem;" placeholder="粘贴JSON数据..."></textarea>
+            <div class="modal-actions">
+                <button class="btn btn-outline" onclick="closeImportModal()">取消</button>
+                <button class="btn btn-primary" onclick="executeImport()">确认导入</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST ==================== -->
+    <div id="toast" style="position:fixed;top:20px;right:20px;z-index:999;padding:14px 20px;border-radius:8px;color:#fff;font-weight:600;display:none;box-shadow:0 6px 20px rgba(0,0,0,0.2);transition:0.3s;"></div>
+
+    <script>
+        // ==================== DATA LAYER ====================
+        const STORAGE_KEY = 'sras_cases';
+        let cases = [];
+        let currentPage = 'dashboard';
+
+        function loadCases() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                cases = raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                cases = [];
+            }
+        }
+
+        function saveCases() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(cases));
+        }
+
+        function getCaseById(id) {
+            return cases.find(c => c.id === id);
+        }
+
+        function generateId() {
+            return 'case_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
+        }
+
+        // ==================== NAVIGATION ====================
+        function navigateTo(page) {
+            currentPage = page;
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById('page-' + page);
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+            const navLink = document.querySelector(`[data-page="${page}"]`);
+            if (navLink) navLink.classList.add('active');
+
+            if (page === 'dashboard') renderDashboard();
+            if (page === 'cases') renderCaseList();
+            if (page === 'assessment') { /* keep form state */ }
+            if (page === 'reports') { populateReportSelect();
+                renderReport(); }
+        }
+
+        // ==================== TOAST ====================
+        function showToast(msg, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.style.display = 'block';
+            toast.style.background = type === 'success' ? '#27ae60' : type === 'error' ? '#e74c3c' : '#f39c12';
+            clearTimeout(toast._timeout);
+            toast._timeout = setTimeout(() => { toast.style.display = 'none'; }, 2500);
+        }
+
+        // ==================== DASHBOARD ====================
+        function renderDashboard() {
+            loadCases();
+            const totalCases = cases.length;
+            const acuteCount = cases.filter(c => c.m5_stage === '急性期').length;
+            const recoveryCount = cases.filter(c => c.m5_stage === '重建期' || c.m5_stage === '强化期').length;
+            const returnCount = cases.filter(c => c.m5_stage === '重返赛场').length;
+
+            document.getElementById('dashboardStats').innerHTML = `
+            <div class="stat-card"><div class="stat-number">${totalCases}</div><div class="stat-label">总病例数</div></div>
+            <div class="stat-card accent"><div class="stat-number">${acuteCount}</div><div class="stat-label">急性期病例</div></div>
+            <div class="stat-card warning"><div class="stat-number">${recoveryCount}</div><div class="stat-label">康复中病例</div></div>
+            <div class="stat-card success"><div class="stat-number">${returnCount}</div><div class="stat-label">重返赛场</div></div>
+          `;
+
+            const recentCases = [...cases].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 5);
+            const tbody = recentCases.length === 0 ?
+                '<tr><td colspan="5" style="text-align:center;padding:30px;color:#999;">暂无病例数据</td></tr>' :
+                recentCases.map(c => `
+            <tr onclick="viewCaseReport('${c.id}')">
+              <td><strong>${c.m1_name || '未命名'}</strong></td>
+              <td>${c.m1_sport || '-'}</td>
+              <td>${c.m5_physicalDx || '-'}</td>
+              <td><span class="badge ${getStageBadgeClass(c.m5_stage)}">${c.m5_stage || '未设定'}</span></td>
+              <td>${formatDate(c.createdAt)}</td>
+            </tr>
+          `).join('');
+            document.getElementById('dashboardRecentTable').innerHTML = `
+            <table><thead><tr><th>姓名</th><th>运动项目</th><th>诊断</th><th>阶段</th><th>创建日期</th></tr></thead><tbody>${tbody}</tbody></table>
+          `;
+        }
+
+        function getStageBadgeClass(stage) {
+            if (stage === '急性期') return 'badge-acute';
+            if (stage === '重建期' || stage === '强化期') return 'badge-recovery';
+            if (stage === '重返赛场') return 'badge-return';
+            return 'badge-active';
+        }
+
+        function formatDate(ts) {
+            if (!ts) return '-';
+            const d = new Date(ts);
+            return d.toLocaleDateString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' });
+        }
+
+        function viewCaseReport(id) {
+            navigateTo('reports');
+            document.getElementById('reportCaseSelect').value = id;
+            renderReport();
+        }
+
+        // ==================== CASE LIST ====================
+        function renderCaseList() {
+            loadCases();
+            const searchTerm = (document.getElementById('caseSearchInput')?.value || '').toLowerCase();
+            const filtered = cases.filter(c => {
+                if (!searchTerm) return true;
+                return (c.m1_name || '').toLowerCase().includes(searchTerm) ||
+                    (c.m5_physicalDx || '').toLowerCase().includes(searchTerm) ||
+                    (c.m1_sport || '').toLowerCase().includes(searchTerm);
+            }).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+            if (filtered.length === 0) {
+                document.getElementById('caseTableContainer').innerHTML = `
+              <div class="empty-state">
+                <div class="empty-icon">📋</div>
+                <h3>${searchTerm ? '没有匹配的病例' : '暂无病例'}</h3>
+                <p class="text-muted">${searchTerm ? '请尝试其他搜索词' : '点击"新建病例"开始创建第一个评估'}</p>
+              </div>`;
+                return;
+            }
+            document.getElementById('caseTableContainer').innerHTML = `
+            <table>
+              <thead><tr><th>姓名</th><th>性别</th><th>年龄</th><th>运动项目</th><th>诊断</th><th>阶段</th><th>VAS</th><th>创建日期</th><th>操作</th></tr></thead>
+              <tbody>
+                ${filtered.map(c => `
+                <tr>
+                  <td><strong>${c.m1_name || '未命名'}</strong></td>
+                  <td>${c.m1_gender || '-'}</td>
+                  <td>${c.m1_age || '-'}</td>
+                  <td>${c.m1_sport || '-'}</td>
+                  <td>${c.m5_physicalDx || '-'}</td>
+                  <td><span class="badge ${getStageBadgeClass(c.m5_stage)}">${c.m5_stage || '未设定'}</span></td>
+                  <td>${c.m1_vas != null ? c.m1_vas + '/10' : '-'}</td>
+                  <td>${formatDate(c.createdAt)}</td>
+                  <td>
+                    <button class="btn btn-sm btn-outline" onclick="event.stopPropagation();editCase('${c.id}')">✏️ 编辑</button>
+                    <button class="btn btn-sm btn-danger" onclick="event.stopPropagation();deleteCase('${c.id}')">🗑️</button>
+                  </td>
+                </tr>
+              `).join('')}
+              </tbody>
+            </table>`;
+        }
+
+        function editCase(id) {
+            const c = getCaseById(id);
+            if (!c) return;
+            document.getElementById('editingCaseId').value = id;
+            populateFormFromCase(c);
+            document.getElementById('assessmentTitle').textContent = '✏️ 编辑评估病例';
+            navigateTo('assessment');
+        }
+
+        function deleteCase(id) {
+            if (!confirm('确定要删除该病例吗？此操作不可恢复。')) return;
+            cases = cases.filter(c => c.id !== id);
+            saveCases();
+            showToast('病例已删除');
+            renderCaseList();
+            renderDashboard();
+            if (currentPage === 'reports') { populateReportSelect();
+                renderReport(); }
+        }
+
+        // ==================== ASSESSMENT FORM ====================
+        function resetAssessmentForm() {
+            document.getElementById('editingCaseId').value = '';
+            document.getElementById('assessmentTitle').textContent = '📝 新建评估病例';
+            // Clear all inputs
+            document.querySelectorAll('#page-assessment input, #page-assessment textarea, #page-assessment select').forEach(el => {
+                if (el.type === 'hidden') return;
+                el.value = '';
+            });
+            // Reset tabs to module 1
+            document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+            document.querySelectorAll('.tab-content').forEach((tc, i) => tc.classList.toggle('active', i === 0));
+        }
+
+        function populateFormFromCase(c) {
+            const fieldMap = [
+                'm1_name', 'm1_gender', 'm1_age', 'm1_sport', 'm1_years', 'm1_level',
+                'm1_chiefComplaint', 'm1_painLocation', 'm1_painType', 'm1_vas', 'm1_painPattern',
+                'm1_aggravating', 'm1_relieving', 'm1_pastHistory', 'm1_trainingHistory',
+                'm1_psfs', 'm1_questionnaire', 'm1_tsk', 'm1_pcs',
+                'm2_staticFront', 'm2_staticSide', 'm2_staticBack', 'm2_dynamicObs', 'm2_swelling',
+                'm2_temp', 'm2_swellType', 'm2_tenderPoints', 'm2_specialPalpation',
+                'm2_rom', 'm2_neuralTension', 'm2_mmt', 'm2_muscleLength', 'm2_specialTests',
+                'm3_fms', 'm3_fmsAsymmetry', 'm3_sfma', 'm3_upperChain', 'm3_lowerChain', 'm3_core',
+                'm3_staticBalance', 'm3_yBalance', 'm3_dynamicBalance',
+                'm4_isometric', 'm4_isokinetic', 'm4_cmj', 'm4_sj', 'm4_rsi', 'm4_lsi',
+                'm4_shuttle', 'm4_tTest', 'm4_505test', 'm4_calfEndurance', 'm4_cardio',
+                'm5_physicalDx', 'm5_functionalDx', 'm5_limitations',
+                'm5_modifiableFactors', 'm5_goals', 'm5_redFlags', 'm5_stage', 'm5_criteria',
+                'm5_treatmentFreq', 'm5_homeProgram'
+            ];
+            fieldMap.forEach(fid => {
+                const el = document.getElementById(fid);
+                if (el && c[fid] !== undefined) {
+                    el.value = c[fid];
+                }
+            });
+        }
+
+        function collectFormData() {
+            const data = {};
+            const allFields = document.querySelectorAll('#page-assessment input, #page-assessment textarea, #page-assessment select');
+            allFields.forEach(el => {
+                if (el.id && el.id !== 'editingCaseId' && el.id !== 'caseSearchInput') {
+                    data[el.id] = el.value;
+                }
+            });
+            return data;
+        }
+
+        function saveAssessment() {
+            const formData = collectFormData();
+            if (!formData.m1_name || !formData.m1_name.trim()) {
+                showToast('请至少填写患者姓名', 'error');
+                // Switch to tab 1
+                switchTab('tab-module1', document.querySelector('.tab-btn'));
+                document.getElementById('m1_name').focus();
+                return;
+            }
+            const editingId = document.getElementById('editingCaseId').value;
+            if (editingId) {
+                // Update existing
+                const idx = cases.findIndex(c => c.id === editingId);
+                if (idx >= 0) {
+                    cases[idx] = { ...cases[idx], ...formData, updatedAt: Date.now() };
+                }
+                showToast('病例已更新！');
+            } else {
+                // Create new
+                const newCase = {
+                    ...formData,
+                    id: generateId(),
+                    createdAt: Date.now(),
+                    updatedAt: Date.now()
+                };
+                cases.push(newCase);
+                showToast('新病例已创建！');
+            }
+            saveCases();
+            resetAssessmentForm();
+            document.getElementById('editingCaseId').value = '';
+            document.getElementById('assessmentTitle').textContent = '📝 新建评估病例';
+            renderDashboard();
+            renderCaseList();
+        }
+
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        // ==================== REPORTS ====================
+        function populateReportSelect() {
+            loadCases();
+            const sel = document.getElementById('reportCaseSelect');
+            sel.innerHTML = '<option value="">-- 选择病例查看报告 --</option>' +
+                cases.map(c => `<option value="${c.id}">${c.m1_name || '未命名'} - ${c.m5_physicalDx || '无诊断'}</option>`)
+                .join('');
+        }
+
+        function renderReport() {
+            const sel = document.getElementById('reportCaseSelect');
+            const id = sel.value;
+            if (!id) {
+                document.getElementById('reportContent').innerHTML =
+                    '<div class="empty-state"><div class="empty-icon">📄</div><h3>请选择一个病例以查看报告</h3><p class="text-muted">报告将展示五大评估模块的完整数据汇总</p></div>';
+                return;
+            }
+            const c = getCaseById(id);
+            if (!c) {
+                document.getElementById('reportContent').innerHTML =
+                    '<div class="empty-state"><div class="empty-icon">⚠️</div><h3>未找到该病例</h3></div>';
+                return;
+            }
+            document.getElementById('reportContent').innerHTML = generateReportHTML(c);
+        }
+
+        function generateReportHTML(c) {
+            const section = (title, fields) => {
+                const rows = fields.map(f => {
+                    const val = c[f.key] || '';
+                    return val.trim() ? `<tr><td style="font-weight:600;width:200px;">${f.label}</td><td>${escapeHtml(val)}</td></tr>` :
+                        '';
+                }).filter(r => r).join('');
+                return rows ? `<div class="card"><div class="card-header">${title}</div><table>${rows}</table></div>` : '';
+            };
+
+            return `
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+              <div>
+                <h2 style="margin:0;">${escapeHtml(c.m1_name || '未命名')}</h2>
+                <span class="badge ${getStageBadgeClass(c.m5_stage)}">${c.m5_stage || '阶段未设定'}</span>
+                <span class="text-muted" style="margin-left:8px;">创建: ${formatDate(c.createdAt)} | 更新: ${formatDate(c.updatedAt)}</span>
+              </div>
+            </div>
+            ${section('一、主观评估', [
+              {key:'m1_gender',label:'性别'},{key:'m1_age',label:'年龄'},{key:'m1_sport',label:'运动项目'},
+              {key:'m1_years',label:'训练年限'},{key:'m1_level',label:'竞技水平'},{key:'m1_chiefComplaint',label:'主诉'},
+              {key:'m1_painLocation',label:'疼痛位置'},{key:'m1_painType',label:'疼痛性质'},{key:'m1_vas',label:'VAS评分'},
+              {key:'m1_painPattern',label:'24h疼痛规律'},{key:'m1_aggravating',label:'加重因素'},{key:'m1_relieving',label:'缓解因素'},
+              {key:'m1_pastHistory',label:'既往史'},{key:'m1_trainingHistory',label:'训练史'},
+              {key:'m1_psfs',label:'PSFS评分'},{key:'m1_questionnaire',label:'适用问卷'},{key:'m1_tsk',label:'TSK-11'},
+              {key:'m1_pcs',label:'PCS评分'}
+            ])}
+            ${section('二、客观体征检查', [
+              {key:'m2_staticFront',label:'静态-前面观'},{key:'m2_staticSide',label:'静态-侧面观'},{key:'m2_staticBack',label:'静态-后面观'},
+              {key:'m2_dynamicObs',label:'动态观察'},{key:'m2_swelling',label:'肿胀/瘀斑'},{key:'m2_temp',label:'温度'},
+              {key:'m2_swellType',label:'肿胀类型'},{key:'m2_tenderPoints',label:'压痛点'},{key:'m2_specialPalpation',label:'特殊触诊'},
+              {key:'m2_rom',label:'关节活动度'},{key:'m2_neuralTension',label:'神经张力测试'},
+              {key:'m2_mmt',label:'肌力评估'},{key:'m2_muscleLength',label:'肌肉长度测试'},{key:'m2_specialTests',label:'特殊骨科试验'}
+            ])}
+            ${section('三、功能动作评估', [
+              {key:'m3_fms',label:'FMS总分'},{key:'m3_fmsAsymmetry',label:'FMS不对称/疼痛'},
+              {key:'m3_sfma',label:'SFMA分级'},{key:'m3_upperChain',label:'上肢链'},{key:'m3_lowerChain',label:'下肢链'},
+              {key:'m3_core',label:'躯干核心'},{key:'m3_staticBalance',label:'静态平衡'},
+              {key:'m3_yBalance',label:'Y平衡测试'},{key:'m3_dynamicBalance',label:'动态平衡'}
+            ])}
+            ${section('四、体能/运动表现', [
+              {key:'m4_isometric',label:'等长力量'},{key:'m4_isokinetic',label:'等速测试'},{key:'m4_cmj',label:'CMJ(cm)'},
+              {key:'m4_sj',label:'SJ(cm)'},{key:'m4_rsi',label:'RSI'},{key:'m4_lsi',label:'LSI(%)'},
+              {key:'m4_shuttle',label:'5-10-5折返(s)'},{key:'m4_tTest',label:'T形测试(s)'},
+              {key:'m4_505test',label:'505变向测试'},{key:'m4_calfEndurance',label:'提踵耐力'},
+              {key:'m4_cardio',label:'心肺储备'}
+            ])}
+            ${section('五、结果整合与方案', [
+              {key:'m5_physicalDx',label:'物理诊断'},{key:'m5_functionalDx',label:'功能诊断'},
+              {key:'m5_limitations',label:'受限功能项'},{key:'m5_modifiableFactors',label:'可改变因素'},
+              {key:'m5_goals',label:'康复目标(SMART)'},{key:'m5_redFlags',label:'风险分层/红旗'},
+              {key:'m5_stage',label:'康复阶段'},{key:'m5_criteria',label:'阶段准入准则'},
+              {key:'m5_treatmentFreq',label:'治疗频率'},{key:'m5_homeProgram',label:'家庭计划'}
+            ])}
+          `;
+        }
+
+        function escapeHtml(str) {
+            if (str == null) return '';
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function printReport() {
+            const reportEl = document.getElementById('reportContent');
+            const sel = document.getElementById('reportCaseSelect');
+            const c = sel.value ? getCaseById(sel.value) : null;
+            const win = window.open('', '_blank', 'width=800,height=900');
+            win.document.write(`
+            <html><head><meta charset="UTF-8"><title>评估报告 - ${c ? escapeHtml(c.m1_name) : 'SRAS'}</title>
+            <style>body{font-family:'PingFang SC','Microsoft YaHei',sans-serif;padding:30px;color:#2c3e50;line-height:1.6;}
+            table{width:100%;border-collapse:collapse;margin:12px 0;}td,th{padding:8px 12px;border:1px solid #ddd;text-align:left;}
+            h2{color:#0d7377;}.badge{padding:3px 10px;border-radius:15px;font-size:0.8rem;}</style></head>
+            <body>${reportEl.innerHTML}</body></html>
+          `);
+            win.document.close();
+            win.print();
+        }
+
+        // ==================== IMPORT / EXPORT ====================
+        function exportAllData() {
+            loadCases();
+            const json = JSON.stringify(cases, null, 2);
+            const blob = new Blob([json], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'SRAS_病例数据_' + new Date().toISOString().slice(0, 10) + '.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('数据已导出！');
+        }
+
+        function importDataPrompt() {
+            document.getElementById('importModal').style.display = 'flex';
+            document.getElementById('importDataText').value = '';
+        }
+
+        function closeImportModal() {
+            document.getElementById('importModal').style.display = 'none';
+        }
+
+        function executeImport() {
+            const raw = document.getElementById('importDataText').value.trim();
+            if (!raw) { showToast('请粘贴数据', 'error'); return; }
+            try {
+                const imported = JSON.parse(raw);
+                if (!Array.isArray(imported)) throw new Error('格式错误');
+                let merged = 0;
+                imported.forEach(ic => {
+                    if (!ic.id) ic.id = generateId();
+                    const existingIdx = cases.findIndex(c => c.id === ic.id);
+                    if (existingIdx >= 0) {
+                        cases[existingIdx] = { ...cases[existingIdx], ...ic, updatedAt: Date.now() };
+                    } else {
+                        cases.push({ ...ic, createdAt: ic.createdAt || Date.now(), updatedAt: Date.now() });
+                    }
+                    merged++;
+                });
+                saveCases();
+                closeImportModal();
+                showToast(`成功导入/合并 ${merged} 条病例`);
+                renderDashboard();
+                renderCaseList();
+                if (currentPage === 'reports') { populateReportSelect();
+                    renderReport(); }
+            } catch (e) {
+                showToast('JSON格式错误，请检查数据', 'error');
+            }
+        }
+
+        // ==================== INIT ====================
+        function init() {
+            loadCases();
+            renderDashboard();
+            // Close import modal on overlay click
+            document.getElementById('importModal').addEventListener('click', function(e) {
+                if (e.target === this) closeImportModal();
+            });
+            // Keyboard shortcut to close modal
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') closeImportModal();
+            });
+            console.log('🏥 运动康复专业评估系统 SRAS v2.0 已就绪');
+            console.log('📊 当前存储病例数:', cases.length);
+        }
+
+        init();
+    </script>
+</body>
+</html>
